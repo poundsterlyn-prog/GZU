@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner Register</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://unpkg.com/@zxing/browser@latest"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="logo">
+    <img src="assets/dhl-logo.png" alt="DHL Logo">
+    <h1 data-i18n="app_title">Scanner Register</h1>
+  </div>
+  <div class="header-controls">
+    <select id="language-select">
+      <option value="nl" selected>Nederlands</option>
+      <option value="en">English</option>
+    </select>
+    <button id="toggle-camera" class="secondary" data-i18n="camera_mode">Camera</button>
+    <button id="new-day-btn" class="primary" data-i18n="new_day">Nieuwe Dag</button>
+    <button id="end-day-btn" class="secondary" data-i18n="end_day">Einde Dag</button>
+  </div>
+</header>
+<main class="dashboard">
+  <nav class="tabs">
+    <button class="tab active" data-tab="register" data-i18n="tab_register">Registreren</button>
+    <button class="tab" data-tab="assign" data-i18n="tab_assign">Toewijzen</button>
+    <button class="tab" data-tab="return" data-i18n="tab_return">Retour</button>
+    <button class="tab" data-tab="report" data-i18n="tab_report">Rapporten</button>
+  </nav>
+
+  <section id="register" class="tab-content active">
+    <h2 data-i18n="register_title">Scanners Registreren</h2>
+    <div id="camera-container" class="hidden">
+      <video id="camera-preview" width="300" height="200"></video>
+    </div>
+    <input type="text" id="register-scan" placeholder="Scan barcode..." autofocus>
+    <button id="save-scanner" data-i18n="save">Opslaan</button>
+    <ul id="scanner-list"></ul>
+  </section>
+
+  <section id="assign" class="tab-content">
+    <h2 data-i18n="assign_title">Scanner Toewijzen</h2>
+    <input type="text" id="assign-scan" placeholder="Scan barcode..." autofocus>
+    <select id="driver-select">
+      <option value="">Selecteer chauffeur...</option>
+    </select>
+    <input type="text" id="driver-name" placeholder="Of typ naam...">
+    <button id="assign-btn" data-i18n="assign">Toewijzen</button>
+    <ul id="assigned-list"></ul>
+  </section>
+
+  <section id="return" class="tab-content">
+    <h2 data-i18n="return_title">Scanners Retourneren</h2>
+    <input type="text" id="return-scan" placeholder="Scan barcode(s)..." autofocus>
+    <button id="return-btn" data-i18n="mark_returned">Markeer als geretourneerd</button>
+    <ul id="return-list"></ul>
+  </section>
+
+  <section id="report" class="tab-content">
+    <h2 data-i18n="report_title">Dagrapporten</h2>
+    <button id="generate-report" data-i18n="generate_report">Genereer PDF Dagrapport</button>
+    <ul id="report-list"></ul>
+  </section>
+</main>
+</body>
+</html>
